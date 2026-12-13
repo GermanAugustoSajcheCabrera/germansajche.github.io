@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tecnilabs tienda conectada a Odoo</title>
+<meta name="claude:search" content="Demo de la nueva tienda en línea de Tecnilabs armada con el inventario de su bodega en Odoo: impresoras 3D, filamentos, resinas, accesorios y adhesivos en El Salvador, con existencia por producto y sin pasarela de pago. El visitante busca, filtra por categoría, elige color y pide cotización por WhatsApp de un producto o de una lista completa. Azul marino con acentos turquesa y amarillo, tarjetas de producto y ventana de detalle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#011826);--card:light-dark(#fff,#062a40);--ink:light-dark(#011826,#eaf6f8);--mute:light-dark(#4a5d68,#9fb6c1);--line:light-dark(#d9e3e8,#163f57);--hot:#04d9c4;--hotink:#011826;--navy:#011826;--sun:#f4d35e;--wa:#178c47;--chip:light-dark(#e6f7f5,#0b3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #03a596;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.wa{background:var(--wa);color:#fff}.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}.hot{background:var(--hot);color:var(--hotink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:wrap;padding-block:10px}
+.brand{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px;color:#fff}.brand img{height:40px;width:auto;display:block}
+.brand svg{flex:none}
+#q{flex:1 1 220px;height:44px;border-radius:999px;border:0;padding:0 18px;font-size:16px;background:#fff;color:#011826}
+#cartBtn{background:var(--hot);color:var(--hotink)}
+#cartN{background:var(--navy);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+</style>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#" aria-label="Tecnilabs, inicio"><img src="img/logo-w.png" alt="Tecnilabs" width="95" height="40"><span id="storeName" hidden>Tecnilabs</span></a>
+  <input id="q" type="search" placeholder="Buscar impresora, filamento, color…" aria-label="Buscar productos">
+  <button class="btn" id="cartBtn" aria-label="Ver mi cotización">Mi cotización <span id="cartN">0</span></button>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-block:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{max-width:52ch;color:#b9cdd6;margin:14px 0 22px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .ghost{border-color:#fff;color:#fff}
+.steps{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:14px}
+.steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);margin-right:6px;font-size:13px}
+.stage{position:relative;aspect-ratio:1/1;max-height:440px;justify-self:center;width:100%}
+.stage::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#04d9c4 0,#03586a 55%,transparent 72%);opacity:.6}
+.stage img{position:relative;width:100%;height:100%;object-fit:contain;border-radius:28px;mix-blend-mode:normal;background:#fff;padding:6%}
+.stage .tag{position:absolute;left:4%;bottom:6%;background:var(--sun);color:var(--navy);border-radius:16px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px #0006}
+.stage .tag strong{display:block;font-family:"Space Grotesk";font-size:20px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:360px}}
+.demo{font-size:13px;opacity:.75;margin-top:14px}
+</style>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Todo para imprimir en 3D en El Salvador, cotizado en un mensaje</h1>
+   <p>Impresoras Creality, filamentos ONYX, Kexcelled y Polymaker, resinas y repuestos. Arma tu lista y envíala por WhatsApp: te confirmamos existencia, precio y entrega.</p>
+   <div class="acts">
+    <a class="btn hot" href="#catalogo">Ver catálogo</a>
+    <a class="btn ghost" id="heroWa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+   </div>
+   <div class="steps"><span><b>1</b>Elige productos</span><span><b>2</b>Arma tu lista</span><span><b>3</b>Cotiza por WhatsApp</span></div>
+   <div class="demo">Versión demo con el inventario de la bodega Tecnilabs en Odoo al 13 de diciembre de 2026: 134 productos, 1,042 unidades. Los precios son de la tienda actual donde existen; el resto se cotiza. Fotos de la tienda actual o ilustración por categoría.</div>
+  </div>
+  <div class="stage" id="stage"></div>
+ </div>
+</section>
+
+<style>
+.bar{position:sticky;top:68px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip small{opacity:.7;margin-left:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.tog{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:#03a596}
+@media(max-width:700px){.bar{position:static}}
+</style>
+<nav class="bar" id="catalogo" aria-label="Filtros">
+ <div class="wrap">
+  <div class="chips" id="cats"></div>
+  <div class="tools">
+   <label class="tog"><input type="checkbox" id="stock"> Solo disponibles</label>
+   <select id="sort" aria-label="Ordenar"><option value="cat">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
+  </div>
+ </div>
+</nav>
+
+<style>
+main{padding-block:24px 56px}
+.count{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .pic{position:relative;background:#fff;aspect-ratio:1/1;border:0;padding:0;display:block;width:100%}
+.card .pic img{width:100%;height:100%;object-fit:contain;padding:10%}
+.rib{position:absolute;left:10px;top:10px;background:var(--sun);color:var(--navy);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.out{position:absolute;right:10px;top:10px;background:#011826;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:13px;color:var(--mute)}
+.card h3{font-size:19px}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:focus-visible{outline:3px solid var(--hot)}
+.price{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.price small{font-family:Inter;font-size:13px;font-weight:500;color:var(--mute)}
+.stockl{font-size:13px;color:light-dark(#137a3d,#5fd28d);font-weight:600}
+.sw{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card .row .btn{flex:1;padding:0 10px;font-size:15px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+ <p class="count" id="count"></p>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty" hidden>No encontramos productos con esos filtros. <button class="btn ghost" id="reset">Limpiar filtros</button></div>
+</main>
+
+<style>
+footer{background:var(--navy);color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-block:40px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer p{margin:4px 0;color:#b9cdd6}
+footer a{color:inherit}
+</style>
+<footer>
+ <div class="wrap">
+  <div><img src="img/logo-w.png" alt="Tecnilabs" width="143" height="60" style="margin-bottom:10px"><span id="fName" hidden>Tecnilabs</span><p>Impresión 3D en El Salvador. Sin pagos en el sitio: todo se cotiza y confirma por WhatsApp.</p></div>
+  <div><h3>Contacto</h3><p>WhatsApp: <span id="fWa"></span></p><p>Correo: tecnilas@novandigroup.com</p><p class="demo">Horario por confirmar con Tecnilabs.</p></div>
+  <div><h3>Sobre los precios</h3><p>Precios en dólares, de referencia. La existencia y el precio final se confirman en la cotización.</p></div>
+ </div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:#021219b3;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);border-radius:24px;width:min(980px,100%);max-height:calc(100% - 16px);overflow:auto;position:relative}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:22px;z-index:2}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.det .img{background:#fff;display:grid;place-items:center;min-height:300px}
+.det .img img{width:100%;max-height:460px;object-fit:contain;padding:8%}
+.det .info{padding:28px;display:flex;flex-direction:column;gap:12px}
+.det h2{font-size:clamp(26px,3.4vw,36px);padding-right:44px}
+.det .d{color:var(--mute);margin:0}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.opt.no{text-decoration:line-through;opacity:.6}
+.meta{font-size:14px;color:var(--mute)}
+.ok{color:light-dark(#137a3d,#5fd28d);font-weight:600}.ko{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;width:max-content}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:20px}
+.qty input{width:48px;text-align:center;border:0;background:transparent;font-size:16px}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}.acts2 .btn{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:45%;padding-right:12px}
+@media(max-width:720px){.det{grid-template-columns:1fr}.det .img{min-height:0}.det .img img{max-height:280px}.det .info{padding:20px}}
+</style>
+<div class="modal" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmT">
+ <div class="sheet"><button class="x" data-close aria-label="Cerrar">×</button><div id="pmBody"></div></div>
+</div>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:60;background:#021219b3;display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.panel{background:var(--card);width:min(440px,100%);height:100%;display:flex;flex-direction:column}
+.panel h2{font-size:26px;padding:22px 64px 12px 22px}
+.items{flex:1;overflow:auto;padding:0 22px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.it img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px}
+.it b{display:block;font-size:15px;line-height:1.3}
+.it span{font-size:13px;color:var(--mute)}
+.it .qty button{width:36px;height:36px}.it .qty input{width:36px}
+.rm{border:0;background:none;color:light-dark(#b3261e,#ff8a80);font-size:13px;min-height:32px;padding:0}
+.foot{padding:16px 22px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.tot{display:flex;justify-content:space-between;font-family:"Space Grotesk";font-size:20px;font-weight:700}
+.foot input,.foot textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg)}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<div class="drawer" id="cd" hidden role="dialog" aria-modal="true" aria-label="Mi cotización">
+ <div class="panel">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <h2>Mi cotización</h2>
+  <div class="items" id="items"></div>
+  <div class="foot" id="cfoot">
+   <div class="tot"><span>Total de referencia</span><span id="tot"></span></div>
+   <input id="cName" placeholder="Tu nombre (opcional)" autocomplete="name">
+   <textarea id="cNote" rows="2" placeholder="Comentario: envío, factura, uso que le darás…"></textarea>
+   <a class="btn wa" id="send" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
+   <button class="btn ghost" id="copy">Copiar mensaje</button>
+   <p class="note" id="sendNote"></p>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const CONFIG={nombre:"Tecnilabs",whatsapp:"50363121873",whatsappTexto:"+503 6312-1873"};
+const P=[{"n":"Filamento PLA+ Hyper ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Amarillo","k":"1KGU0213","p":18.25,"ok":true,"q":5,"i":"img/1KGU0205_PLA_Hyper_Yellow_1.webp","ph":0},{"l":"Azul cobalto","k":"1KGU0207","p":18.25,"ok":true,"q":3,"i":"img/1KGU0210_PLA_Hyper_Cobalt_Blue_1_8ce1bde.webp","ph":0},{"l":"Gris","k":"1KGU022U","p":18.25,"ok":true,"q":2,"i":"img/PLA_Hyper_Grey_1.webp","ph":0},{"l":"Morado","k":"1KGU0216","p":18.25,"ok":true,"q":5,"i":"img/1KGU0215__PLA_Hyper_Purple_1.webp","ph":0},{"l":"Negro · 1KGU022","k":"1KGU022","p":18.25,"ok":true,"q":6,"i":"img/1KGU0222__PLA_Hyper_Black-1.webp","ph":0},{"l":"Negro · 1KGU0312","k":"1KGU0312","p":18.25,"ok":true,"q":1,"i":"img/1KGU0222__PLA_Hyper_Black-1.webp","ph":0},{"l":"Rojo","k":"1KGU0205","p":18.25,"ok":true,"q":15,"i":"img/1KGU0218__PLA_Hyper_Red_1.webp","ph":0}],"id":1,"d":"","s":[],"t":""},{"n":"Filamento PLA+ ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Blanco","k":"1KGU0222","p":18.25,"ok":true,"q":30,"i":"img/1KGU022U__PLA_Hyper_Jade_White_1_ed6ebd8.webp","ph":0}],"id":2,"d":"","s":[],"t":""},{"n":"Filamento PLA+ Matte ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Amarillo","k":"1KGU0308","p":18.25,"ok":true,"q":7,"i":"img/PLA_Matte_Yellow_1.webp","ph":0},{"l":"Blanco jade","k":"1KGU0311","p":18.25,"ok":true,"q":19,"i":"img/PLA_Matte_Jade_White_1.webp","ph":0},{"l":"Caqui claro","k":"1KGU0503","p":18.25,"ok":true,"q":10,"i":"img/PLA_Matte_Light_Khaki_1.webp","ph":0},{"l":"Gris","k":"1KGU0310","p":18.25,"ok":true,"q":7,"i":"img/PLA_Matte_Grey_1.webp","ph":0},{"l":"Rojo","k":"1KGU0303","p":18.25,"ok":true,"q":3,"i":"img/PLA_Matte_Red_1.webp","ph":0},{"l":"Rosa sakura","k":"1KGU0309","p":18.25,"ok":true,"q":7,"i":"img/ph-filamento.svg","ph":1}],"id":3,"d":"","s":[],"t":""},{"n":"Filamento PLA Silk ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Plata","k":"1KGU0507","p":19.5,"ok":true,"q":10,"i":"img/1KGU0502_PLA_Silk_Silver_1.webp","ph":0},{"l":"Tricolor rojo/amarillo/azul","k":"1KGU0402","p":19.5,"ok":true,"q":7,"i":"img/1KGU0522_PLA_Silk_Tri-Red_Yellow_Blue_1.webp","ph":0}],"id":4,"d":"","s":[],"t":""},{"n":"Filamento PLA Metallic ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Bronce","k":"1KGU0408","p":17.9,"ok":true,"q":1,"i":"img/1KGU0410_PLA_Metal_Bronze_1.webp","ph":0},{"l":"Oro","k":"1KGU0410","p":17.9,"ok":true,"q":7,"i":"img/1KGU0404_PLA_Metal_Gold_1_971bb6a6-d462-.webp","ph":0},{"l":"Plata","k":"1KGU0404","p":17.9,"ok":true,"q":6,"i":"img/1KGU0402_PLA_Metal_Silver_1.webp","ph":0}],"id":5,"d":"","s":[],"t":""},{"n":"Filamento PETG ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Amarillo naranja","k":"1KGU0719","p":16.25,"ok":true,"q":9,"i":"img/ph-filamento.svg","ph":1},{"l":"Café","k":"1KGU0715","p":16.25,"ok":true,"q":13,"i":"img/1KGU0719_PETG_Brown_1_3b9b00f2-b95f-402a.webp","ph":0},{"l":"Morado","k":"1KGU0716","p":16.25,"ok":true,"q":14,"i":"img/ph-filamento.svg","ph":1},{"l":"Morado iris","k":"1KGU1020","p":16.25,"ok":true,"q":2,"i":"img/1KGU0716_PETG_Iris_Purple_1.webp","ph":0},{"l":"Negro","k":"1KGU0721","p":16.25,"ok":true,"q":2,"i":"img/PETG_Black-1.webp","ph":0},{"l":"Verde","k":"1KGU0710","p":16.25,"ok":true,"q":1,"i":"img/1KGU0713_PETG_Green_1.webp","ph":0},{"l":"Verde bambú","k":"1KGU0813","p":16.25,"ok":true,"q":9,"i":"img/ph-filamento.svg","ph":1}],"id":6,"d":"","s":[],"t":""},{"n":"Filamento PETG Matte ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Amarillo","k":"1KGU0819","p":16.25,"ok":true,"q":1,"i":"img/PETG_Matte_Yellow_1_e8e281c3-2f9a-4b32-9.webp","ph":0},{"l":"Blanco crema","k":"1KGU0810","p":16.25,"ok":true,"q":10,"i":"img/PETG_Matte_Cream_White_1.webp","ph":0},{"l":"Blanco jade","k":"1KGU0818","p":16.25,"ok":true,"q":3,"i":"img/PETG_Matte_Jade_White_1.webp","ph":0},{"l":"Verde bambú · 1KGU0805","k":"1KGU0805","p":16.25,"ok":true,"q":1,"i":"img/PETG_Matte_Bamboo_Green_1.webp","ph":0},{"l":"Verde bambú · 1KGU0815","k":"1KGU0815","p":16.25,"ok":true,"q":6,"i":"img/PETG_Matte_Bamboo_Green_1.webp","ph":0}],"id":7,"d":"","s":[],"t":""},{"n":"Filamento TPU 95A ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Blanco jade","k":"1KGU1120","p":24.0,"ok":true,"q":9,"i":"img/TPU95A_Jade_White_1.webp","ph":0},{"l":"Negro · 1KGU0821","k":"1KGU0821","p":24.0,"ok":true,"q":2,"i":"img/TPU95A_Black_1.webp","ph":0},{"l":"Negro · 1KGU1119","k":"1KGU1119","p":24.0,"ok":true,"q":12,"i":"img/TPU95A_Black_1.webp","ph":0}],"id":8,"d":"","s":[],"t":""},{"n":"Filamento ASA ONYX 1.75 mm 1 kg","c":"Filamentos","b":"ONYX","v":[{"l":"Blanco jade","k":"1KGU1019","p":22.0,"ok":true,"q":17,"i":"img/ASA_Jade_White_1.webp","ph":0},{"l":"Gris","k":"1KGU1102","p":22.0,"ok":true,"q":5,"i":"img/ASA_Grey_1.webp","ph":0},{"l":"Negro","k":"1KGU1002","p":22.0,"ok":true,"q":15,"i":"img/ASA_Black_1.webp","ph":0}],"id":9,"d":"","s":[],"t":""},{"n":"Filamento PLA K5 Kexcelled 1.75 mm 1 kg","c":"Filamentos","b":"Kexcelled","v":[{"l":"Amarillo Claro","k":"8720297800160","p":23.0,"ok":true,"q":9,"i":"img/8720297800160_FILAMENTO_PLA_K5_175_1KG_O.webp"},{"l":"Azul Gris","k":"8719689597177","p":23.0,"ok":true,"q":3,"i":"img/8719689597139_FILAMENTO_PLA_K5_175_1KG_C.webp"},{"l":"Azul Marino","k":"8719689597122","p":23.0,"ok":true,"q":12,"i":"img/8719689597122_FILAMENTO_PLA_K5_175_1KG_A.webp"},{"l":"Bronze","k":"8720297800153 PLA K5 1.75 BRONZE","p":23.0,"ok":true,"q":7,"i":"img/8719689597139_FILAMENTO_PLA_K5_175_1KG_C.webp"},{"l":"Café","k":"8719689597108","p":23.0,"ok":true,"q":20,"i":"img/8719689597108_FILAMENTO_PLA_K5_175_1KG_C.webp"},{"l":"Celeste","k":"8719689597139","p":23.0,"ok":true,"q":15,"i":"img/8719689597139_FILAMENTO_PLA_K5_175_1KG_C.webp"},{"l":"Morado","k":"8719689597283","p":23.0,"ok":true,"q":14,"i":"img/8719689597139_FILAMENTO_PLA_K5_175_1KG_C.webp"},{"l":"Naranja","k":"8719689597382","p":23.0,"ok":true,"q":7,"i":"img/8719689597382_FILAMENTO_PLA_K5_175_1KG_N.webp"},{"l":"Piel","k":"8719689597061","p":23.0,"ok":true,"q":1,"i":"img/8719689597061_PLA_K5_175_SKIN_FILAMENTO_.webp"},{"l":"Rojo","k":"8719689597320","p":23.0,"ok":true,"q":3,"i":"img/8719689597320_FILAMENTO_PLA_K5_175_1KG_R.webp"},{"l":"Rojo Fluorescente","k":"8720297800191","p":23.0,"ok":true,"q":5,"i":"img/8720297800191_FILAMENTO_PLA_K5_175_1KG_R.webp"},{"l":"Verde","k":"8719689597368","p":23.0,"ok":true,"q":4,"i":"img/8719689597368_FILAMENTO_PLA_K5_175_1KG_V.webp"},{"l":"Verde Oscuro","k":"8719689597078","p":23.0,"ok":true,"q":9,"i":"img/8719689597078_FILAMENTO_PLA_K5_175_1KG_V.webp"}],"id":10,"d":"","s":[],"t":""},{"n":"Filamento ABS K5 Kexcelled 1.75 mm 1 kg","c":"Filamentos","b":"Kexcelled","v":[{"l":"Amarillo","k":"8720297802478","p":21.5,"ok":true,"q":9,"i":"img/8720297802478_FILAMENTO_ABS_K5_175MM_1KG.webp"},{"l":"Gris","k":"8720297802645","p":21.5,"ok":true,"q":3,"i":"img/8720297802645_FILAMENTO_ABS_K5_175_1KG_G.webp"},{"l":"Negro","k":"8720297802669","p":21.5,"ok":true,"q":20,"i":"img/8720297802669_FILAMENTO_ABS_K5_175MM_1KG.webp"},{"l":"Rojo","k":"8720297802560","p":21.5,"ok":true,"q":8,"i":"img/8720297802560_FILAMENTO_ABS_K5_175MM_1KG.webp"}],"id":11,"d":"","s":[],"t":""},{"n":"Kit boquillas KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4008030057","p":null,"ok":true,"q":19,"i":"img/ph-repuesto.svg","ph":1}],"id":12,"d":"","s":[],"t":""},{"n":"Máquina curado y lavado","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"1003020050","p":null,"ok":true,"q":1,"i":"img/ph-resina.svg","ph":1}],"id":13,"d":"","s":[],"t":""},{"n":"Kit extrusor para Impresora 3D Ender 3 V3 KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001020064","p":21.51,"ok":true,"q":2,"i":"img/KIT_EXTRUSOR_P_IMPRESORA_3D_ENDER_3_V3_K.webp"}],"id":14,"d":"","s":[],"t":""},{"n":"Kit extrusor para K1 MAX","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001020076","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":15,"d":"","s":[],"t":""},{"n":"Cortador de filamento para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001020093","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":16,"d":"","s":[],"t":""},{"n":"Extrusor impresora 3D 3V3","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4001030127","p":15.07,"ok":true,"q":7,"i":"img/EXTRUSOR_IMPRESORA_3D_3V3_CREALITY.webp"}],"id":17,"d":"","s":[],"t":""},{"n":"Kit bloque calefactor cerámico para Impresora Ender 3 V3 plus","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030134","p":null,"ok":true,"q":2,"i":"img/ph-repuesto.svg","ph":1}],"id":18,"d":"","s":[],"t":""},{"n":"Hotend para KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030137","p":null,"ok":true,"q":4,"i":"img/ph-repuesto.svg","ph":1}],"id":19,"d":"","s":[],"t":""},{"n":"Kit bloque calefactor cerámico para Impresora HI Combo","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030150","p":null,"ok":true,"q":2,"i":"img/ph-repuesto.svg","ph":1}],"id":20,"d":"","s":[],"t":""},{"n":"Boquilla 0.2mm para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030163","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":21,"d":"","s":[],"t":""},{"n":"Kit cartucho calefactor para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030168","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":22,"d":"","s":[],"t":""},{"n":"Boquilla 0.4mm para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030170","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":23,"d":"","s":[],"t":""},{"n":"Cama de temperatura","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4001040056","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":24,"d":"","s":[],"t":""},{"n":"Aceleradora para impresora 3D","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4001050078","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":25,"d":"","s":[],"t":""},{"n":"Cobertor de silicona hotend para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4002010065","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":26,"d":"","s":[],"t":""},{"n":"Kit de tarjeta madre para K1 MAX","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4002020065","p":null,"ok":true,"q":1,"i":"img/ph-repuesto.svg","ph":1}],"id":27,"d":"","s":[],"t":""},{"n":"Iluminación para KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004010247","p":null,"ok":true,"q":9,"i":"img/ph-repuesto.svg","ph":1}],"id":28,"d":"","s":[],"t":""},{"n":"Aceleradora para impresora 3D","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4004010248","p":null,"ok":true,"q":10,"i":"img/ph-repuesto.svg","ph":1}],"id":29,"d":"","s":[],"t":""},{"n":"Película ACF para Impresora de resina 5 piezas","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"4004010259","p":null,"ok":true,"q":19,"i":"img/ph-resina.svg","ph":1}],"id":30,"d":"","s":[],"t":""},{"n":"Cortador de filamento para Impresora K2 plus 5 piezas","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004010276","p":null,"ok":true,"q":2,"i":"img/ph-repuesto.svg","ph":1}],"id":31,"d":"","s":[],"t":""},{"n":"Cortador de filamento para Impresora HI Combo 5 piezas","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004010296","p":37.95,"ok":true,"q":1,"i":"img/CORTADOR_CREALITY.webp"}],"id":32,"d":"","s":[],"t":""},{"n":"Kit extrusor para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004010305","p":null,"ok":true,"q":10,"i":"img/ph-repuesto.svg","ph":1}],"id":33,"d":"","s":[],"t":""},{"n":"Boquilla 0.6mm para Impresora SparkX I7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004010307","p":null,"ok":true,"q":10,"i":"img/ph-repuesto.svg","ph":1}],"id":34,"d":"","s":[],"t":""},{"n":"Boquilla M6","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4004020054","p":null,"ok":true,"q":87,"i":"img/ph-repuesto.svg","ph":1}],"id":35,"d":"","s":[],"t":""},{"n":"Boquilla de latón M6 Ender 3V3 SE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004020070","p":1.38,"ok":true,"q":5,"i":"img/4004020054_BOQUILLA_DE_LATON_M6_ENDER_3V.webp"}],"id":36,"d":"","s":[],"t":""},{"n":"Cama magnética flexible PEI texturizada para impresora SparkX I7 265x300x0.7","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004060038","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":37,"d":"","s":[],"t":""},{"n":"Película FEP para Impresora de resina 5 piezas 310*220*0.15mm","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"4004080015","p":16.25,"ok":true,"q":2,"i":"img/4004010259_PELICULA_FEP_P_IMPRESORA_DE_R.webp"}],"id":38,"d":"","s":[],"t":""},{"n":"Película FEP para Impresora de resina 5piezas","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"4004080017","p":16.25,"ok":true,"q":10,"i":"img/4004010259_PELICULA_FEP_P_IMPRESORA_DE_R.webp"}],"id":39,"d":"","s":[],"t":""},{"n":"Placa de impresión doble cara para K1 MAX","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004090124","p":null,"ok":true,"q":4,"i":"img/ph-repuesto.svg","ph":1}],"id":40,"d":"","s":[],"t":""},{"n":"Filtro para láser","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4004110129","p":null,"ok":true,"q":10,"i":"img/ph-repuesto.svg","ph":1}],"id":41,"d":"","s":[],"t":""},{"n":"Cortador de filamento para Impresora HI Combo 5 piezas","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004200031","p":37.95,"ok":true,"q":9,"i":"img/CORTADOR_CREALITY.webp"}],"id":42,"d":"","s":[],"t":""},{"n":"Cámara para KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4005010062","p":43.78,"ok":true,"q":29,"i":"img/CAMARA.webp"}],"id":43,"d":"","s":[],"t":""},{"n":"Kit herramientas para resina","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"4006010037","p":7.14,"ok":true,"q":17,"i":"img/4006010037_KIT_HERRAMIENTAS_PARA_RESINA_.webp"}],"id":44,"d":"","s":[],"t":""},{"n":"Bolsas para filamento","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4007010143","p":25.0,"ok":true,"q":6,"i":"img/bolsa_creality.webp"}],"id":45,"d":"","s":[],"t":""},{"n":"Funda térmica para Impresora 3D small","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4008030061","p":null,"ok":true,"q":8,"i":"img/ph-repuesto.svg","ph":1}],"id":46,"d":"","s":[],"t":""},{"n":"Filtro para láser","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4008060326","p":null,"ok":true,"q":1,"i":"img/ph-repuesto.svg","ph":1}],"id":47,"d":"","s":[],"t":""},{"n":"Kit hotend cerámico para Impresora KE","c":"Accesorios","b":"Creality","v":[{"l":"","k":"46003-10","p":null,"ok":true,"q":15,"i":"img/ph-repuesto.svg","ph":1}],"id":48,"d":"","s":[],"t":""},{"n":"Motor extrusor para Impresora Ender 3 V3 plus/k1/k1max","c":"Accesorios","b":"Creality","v":[{"l":"","k":"8WD","p":18.4,"ok":true,"q":4,"i":"img/MOTOR_EXTRUSOR_P_IMPRESORA_ENDER_3V3_PLU.webp"}],"id":49,"d":"","s":[],"t":""},{"n":"Ensamble extrusor Artillery","c":"Accesorios","b":"Artillery","v":[{"l":"","k":"B0B1Q3Y3KP","p":null,"ok":true,"q":1,"i":"img/ph-repuesto.svg","ph":1}],"id":50,"d":"","s":[],"t":""},{"n":"Kit de correa XZ para Impresora Ender 3 V3 plus","c":"Accesorios","b":"Creality","v":[{"l":"","k":"B0D76944VW","p":null,"ok":true,"q":1,"i":"img/ph-repuesto.svg","ph":1}],"id":51,"d":"","s":[],"t":""},{"n":"Boquilla de bronce endurecido H59 0.4mm para K1 series","c":"Accesorios","b":"Creality","v":[{"l":"","k":"B0D7CQ26HH","p":null,"ok":true,"q":2,"i":"img/ph-repuesto.svg","ph":1}],"id":52,"d":"","s":[],"t":""},{"n":"Material de soporte Fortus plus SR-110 92ci","c":"Filamentos","b":"Stratasys","v":[{"l":"","k":"PM70181","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":53,"d":"","s":[],"t":""},{"n":"Material de impresión P430XL model spool","c":"Filamentos","b":"Stratasys","v":[{"l":"","k":"345-42008","p":null,"ok":true,"q":1,"i":"img/ph-filamento.svg","ph":1}],"id":54,"d":"","s":[],"t":""},{"n":"Filamento color natural PETG (.75kg / 1.65lb)","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"375-0002A","p":null,"ok":true,"q":1,"i":"img/ph-filamento.svg","ph":1}],"id":55,"d":"","s":[],"t":""},{"n":"Filamento ASA de (0.65kg/ 1.43lb color negro","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"375-0031A","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":56,"d":"","s":[],"t":""},{"n":"Filamento ASA de 1.75mm color rojo","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"375-0034A","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":57,"d":"","s":[],"t":""},{"n":"Filamento ASA de 1.75mm color rojo","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"375-0035A","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":58,"d":"","s":[],"t":""},{"n":"Filamento fibra de carbono de 1.75mm color negro / carrete 1lb","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"375-0059A","p":null,"ok":true,"q":1,"i":"img/ph-filamento.svg","ph":1}],"id":59,"d":"","s":[],"t":""},{"n":"Filamento silk PLA de 1.75mm color plata","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"CA03006","p":null,"ok":true,"q":17,"i":"img/ph-filamento.svg","ph":1}],"id":60,"d":"","s":[],"t":""},{"n":"Filamento flexible TPU morado 2.85mm (1 kg)","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"M-1LT-4SWK","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":61,"d":"","s":[],"t":""},{"n":"Filamento 3D fuel hydrosupport 1.75mm 0.50kg","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"M-8M6-988V","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":62,"d":"","s":[],"t":""},{"n":"Filamento de 1.75mm 750 gr TPU PolyFlex color negro","c":"Filamentos","b":"Polymaker","v":[{"l":"","k":"M-VWP-LX16","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":63,"d":"","s":[],"t":""},{"n":"Filamento de 1.75mm 0.65 kg","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"MP05417","p":null,"ok":true,"q":1,"i":"img/ph-filamento.svg","ph":1}],"id":64,"d":"","s":[],"t":""},{"n":"Set de filamento de 2.85mm 1kg PLA","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"PA02022","p":null,"ok":true,"q":5,"i":"img/ph-filamento.svg","ph":1}],"id":65,"d":"","s":[],"t":""},{"n":"Filamento de 1.75mm 1kg PLA color negro - PolyLite","c":"Filamentos","b":"Polymaker","v":[{"l":"","k":"PA12002","p":null,"ok":true,"q":7,"i":"img/ph-filamento.svg","ph":1}],"id":66,"d":"","s":[],"t":""},{"n":"Filamento PETG 1.75mm 1kg color transparente - PolyLite","c":"Filamentos","b":"Polymaker","v":[{"l":"","k":"PB01024","p":null,"ok":true,"q":10,"i":"img/ph-filamento.svg","ph":1}],"id":67,"d":"","s":[],"t":""},{"n":"Filamento ASA de 1.75mm color blanco","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"PF01002","p":null,"ok":true,"q":3,"i":"img/ph-filamento.svg","ph":1}],"id":68,"d":"","s":[],"t":""},{"n":"Filamento de 1.75mm 1kg wood PLA","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"PM70132","p":null,"ok":true,"q":2,"i":"img/ph-filamento.svg","ph":1}],"id":69,"d":"","s":[],"t":""},{"n":"Soporte S1 de 1.75mm 750g - PolyDissolve","c":"Filamentos","b":"Polymaker","v":[{"l":"","k":"PM70248","p":null,"ok":true,"q":1,"i":"img/ph-filamento.svg","ph":1}],"id":70,"d":"","s":[],"t":""},{"n":"Filamento Polymaker PM70813","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"PM70813","p":null,"ok":true,"q":5,"i":"img/ph-filamento.svg","ph":1}],"id":71,"d":"","s":[],"t":""},{"n":"Mesa para impresora 3D de resina","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"4004090110","p":null,"ok":true,"q":2,"i":"img/ph-resina.svg","ph":1}],"id":72,"d":"","s":[],"t":""},{"n":"Filamento PLA plata 1.75 1kg","c":"Filamentos","b":"Tecnilabs","v":[{"l":"","k":"CR-PLA Silver","p":null,"ok":true,"q":24,"i":"img/ph-filamento.svg","ph":1}],"id":73,"d":"","s":[],"t":""},{"n":"Kit boquilla 0.4 mm para Impresora 3D flashforge Guider 3 ultra","c":"Accesorios","b":"Flashforge","v":[{"l":"","k":"60005415004","p":null,"ok":true,"q":1,"i":"img/ph-repuesto.svg","ph":1}],"id":74,"d":"","s":[],"t":""},{"n":"Impresora 3D Creality K2 Plus Combo","c":"Impresoras","b":"Creality","v":[{"l":"","k":"1002120001","p":null,"ok":true,"q":1,"i":"img/ph-impresora.svg","ph":1}],"id":75,"d":"","s":[],"t":""},{"n":"Kit bloque calefactor cerámico para Impresora k1/k1max/k1se/k1c","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030145","p":null,"ok":true,"q":5,"i":"img/ph-repuesto.svg","ph":1}],"id":76,"d":"","s":[],"t":""},{"n":"Kit de boquilla para K1 MAX","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4001030147","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":77,"d":"","s":[],"t":""},{"n":"Pantalla impresora 3D 3V3","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4001050081 Display Kit","p":33.04,"ok":true,"q":2,"i":"img/4001050081_Display_Kit_PANTALLA_IMPRESOR.webp"}],"id":78,"d":"","s":[],"t":""},{"n":"Impresora Creality CR-30 3DPrintMill","c":"Impresoras","b":"Creality","v":[{"l":"","k":"4003010003","p":978.27,"ok":true,"q":4,"i":"img/1001010015IMPRESORACR-303DPRINRMILLINFIN.webp"}],"id":79,"d":"","s":[],"t":""},{"n":"Kit de boquilla para K1 MAX","c":"Accesorios","b":"Creality","v":[{"l":"","k":"4004020071","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":80,"d":"","s":[],"t":""},{"n":"Impresora 3D Creality K1 Max 300 × 300 × 300 mm","c":"Impresoras","b":"Creality","v":[{"l":"","k":"10001102001","p":null,"ok":true,"q":4,"i":"img/ph-impresora.svg","ph":1}],"id":81,"d":"","s":[],"t":""},{"n":"Impresora 3D Flashforge Guider 3","c":"Impresoras","b":"Flashforge","v":[{"l":"","k":"10001104001","p":null,"ok":true,"q":3,"i":"img/ph-impresora.svg","ph":1}],"id":82,"d":"","s":[],"t":""},{"n":"Impresora 3D Creality Ender 3","c":"Impresoras","b":"Creality","v":[{"l":"","k":"1001010015","p":null,"ok":true,"q":1,"i":"img/ph-impresora.svg","ph":1}],"id":83,"d":"","s":[],"t":""},{"n":"Impresora 3D Creality Hi Combo 260 × 260 × 300 mm","c":"Impresoras","b":"Creality","v":[{"l":"","k":"1002140002","p":null,"ok":true,"q":4,"i":"img/ph-impresora.svg","ph":1}],"id":84,"d":"","s":[],"t":""},{"n":"Impresora 3D de resina Creality HALOT-MAGE","c":"Impresoras","b":"Creality","v":[{"l":"","k":"1003040101","p":615.7,"ok":true,"q":2,"i":"img/1003040101IMPRESORARESINA3DHALOTMAGECREA.webp"}],"id":85,"d":"","s":[],"t":""},{"n":"Grabadora láser Creality Falcon Pro 10W","c":"Impresoras","b":"Creality","v":[{"l":"","k":"1005010188","p":null,"ok":true,"q":1,"i":"img/ph-impresora.svg","ph":1}],"id":86,"d":"","s":[],"t":""},{"n":"Resina transparente 1kg","c":"Resinas","b":"Tecnilabs","v":[{"l":"","k":"3302020092","p":null,"ok":true,"q":14,"i":"img/ph-resina.svg","ph":1}],"id":87,"d":"","s":[],"t":""},{"n":"Adhesivo Supergrip","c":"Adhesivos","b":"Tecnilabs","v":[{"l":"","k":"3506.99.0000","p":null,"ok":true,"q":88,"i":"img/ph-adhesivo.svg","ph":1}],"id":88,"d":"","s":[],"t":""},{"n":"Magigoo original","c":"Adhesivos","b":"Magigoo","v":[{"l":"","k":"53505830000207","p":null,"ok":true,"q":21,"i":"img/ph-adhesivo.svg","ph":1}],"id":89,"d":"","s":[],"t":""},{"n":"Magigoo original 50ml","c":"Adhesivos","b":"Magigoo","v":[{"l":"","k":"5350583999969","p":null,"ok":true,"q":8,"i":"img/ph-adhesivo.svg","ph":1}],"id":90,"d":"","s":[],"t":""},{"n":"4to eje para Laser P2","c":"Accesorios","b":"Tecnilabs","v":[{"l":"","k":"4005020010","p":null,"ok":true,"q":3,"i":"img/ph-repuesto.svg","ph":1}],"id":91,"d":"","s":[],"t":""}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const q=n=>n==null?"A cotizar":"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const CATS=["Impresoras","Filamentos","Resinas","Accesorios","Adhesivos"];
+const st={cat:"Todos",q:"",stock:false,sort:"cat"};
+let cart=[];try{cart=JSON.parse(localStorage.getItem("cot3d")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("cot3d",JSON.stringify(cart))}catch(e){}};
+const minP=p=>{const a=p.v.map(v=>v.p).filter(x=>x!=null);return a.length?Math.min(...a):null};
+const sortP=p=>minP(p)??1e9;const units=p=>p.v.reduce((s,v)=>s+(v.q||0),0);
+const any=p=>p.v.some(v=>v.ok);
+const label=v=>v.l||"Única";
+
+document.querySelectorAll("#storeName,#fName").forEach(e=>e.textContent=CONFIG.nombre);
+$("#fWa").textContent=CONFIG.whatsappTexto;
+$("#heroWa").href=waLink(`Hola ${CONFIG.nombre}, quiero información sobre sus productos.`);
+
+const hero=P.find(p=>/PLA K5/.test(p.n))||P[0];
+$("#stage").innerHTML=`<img src="${esc(hero.v[0].i)}" alt="${esc(hero.n)}"><button class="tag" data-open="${hero.id}" style="border:0;text-align:left;cursor:pointer"><span>${units(hero)} unidades en bodega</span><strong>${esc(hero.n)}</strong>desde ${q(minP(hero))}</button>`;
+
+function chips(){
+ const c={Todos:P.length};CATS.forEach(k=>c[k]=P.filter(p=>p.c===k).length);
+ $("#cats").innerHTML=["Todos",...CATS].map(k=>`<button class="chip" data-cat="${k}" aria-pressed="${st.cat===k}">${k}<small>${c[k]}</small></button>`).join("");
+}
+function list(){
+ const t=st.q.trim().toLowerCase();
+ let r=P.filter(p=>(st.cat==="Todos"||p.c===st.cat)&&(!st.stock||any(p))&&(!t||(p.n+" "+p.c+" "+p.b+" "+p.d+" "+p.v.map(v=>v.l+" "+v.k).join(" ")).toLowerCase().includes(t)));
+ if(st.sort==="asc")r.sort((a,b)=>sortP(a)-sortP(b));
+ if(st.sort==="desc")r.sort((a,b)=>(minP(b)??-1)-(minP(a)??-1));
+ if(st.sort==="az")r.sort((a,b)=>a.n.localeCompare(b.n));
+ if(st.sort==="cat")r.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c)||((minP(a)==null)-(minP(b)==null))||units(b)-units(a));
+ $("#count").textContent=`${r.length} producto${r.length===1?"":"s"}${st.cat!=="Todos"?" en "+st.cat:""}`;
+ $("#empty").hidden=r.length>0;
+ $("#grid").innerHTML=r.map(p=>{
+  const v=p.v.find(x=>x.ok)||p.v[0],n=p.v.length,same=p.v.every(x=>x.p===p.v[0].p);
+  return `<article class="card"><button class="pic" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img loading="lazy" src="${esc(v.i)}" alt="">${p.t?`<span class="rib">${esc(p.t)}</span>`:""}${any(p)?"":`<span class="out">Agotado</span>`}</button>
+  <div class="body"><span class="cat">${esc(p.c)} · ${esc(p.b)}</span><h3><button data-open="${p.id}">${esc(p.n)}</button></h3>
+  <div class="price">${minP(p)==null?"<small>Precio </small>a cotizar":(same?"":"<small>desde </small>")+q(minP(p))}</div><div class="stockl">${units(p)} en existencia</div>
+  ${n>1?`<div class="sw">${n} opciones${p.v[0].l?": "+esc(p.v.slice(0,4).map(x=>x.l.split(",")[0]).join(", "))+(n>4?"…":""):""}</div>`:""}
+  <div class="row"><button class="btn ghost" data-open="${p.id}">Ver</button><button class="btn wa" data-quick="${p.id}">Cotizar</button></div></div></article>`}).join("");
+}
+let cur=null,vi=0,qt=1;
+function openP(id){
+ cur=P.find(p=>p.id==id);if(!cur)return;
+ vi=Math.max(0,cur.v.findIndex(v=>v.ok));qt=1;drawP();$("#pm").hidden=false;$("#pm .x").focus();
+ history.replaceState(null,"","#p"+id);
+}
+function drawP(){
+ const p=cur,v=p.v[vi];
+ $("#pmBody").innerHTML=`<div class="det"><div class="img"><img src="${esc(v.i)}" alt="${esc(p.n)}"></div><div class="info">
+ <span class="meta">${esc(p.c)} · ${esc(p.b)}</span><h2 id="pmT">${esc(p.n)}</h2>
+ <div class="price">${v.p==null?"Precio a cotizar":q(v.p)}</div>
+ ${p.d?`<p class="d">${esc(p.d)}</p>`:""}
+ ${p.v.length>1?`<div><div class="meta" style="margin-bottom:6px">Elige una opción</div><div class="opts">${p.v.map((x,i)=>`<button class="opt${x.ok?"":" no"}" data-v="${i}" aria-pressed="${i===vi}">${esc(label(x))}</button>`).join("")}</div></div>`:""}
+ <div class="meta">${v.k?"SKU "+esc(v.k)+" · ":""}${v.ok?'<span class="ok">'+v.q+' en existencia</span> · bodega Tecnilabs':'<span class="ko">Agotado, consulta disponibilidad</span>'}</div>
+ <div class="qty"><button data-q="-1" aria-label="Menos">−</button><input id="pq" value="${qt}" inputmode="numeric" aria-label="Cantidad"><button data-q="1" aria-label="Más">+</button></div>
+ <div class="acts2"><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(msgOne(p,v,qt)))}">Cotizar por WhatsApp</a><button class="btn ghost" id="add">Agregar a mi cotización</button></div>
+ ${p.s.length?`<table><tbody>${p.s.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:""}
+ </div></div>`;
+}
+const line=(p,v,n)=>`• ${n} × ${p.n}${v.l?" ("+v.l+")":""}${v.k?" [Ref. "+v.k+"]":""} — ${v.p==null?"precio a cotizar":q(v.p)+" c/u"}`;
+const msgOne=(p,v,n)=>`Hola ${CONFIG.nombre}, quiero cotizar:\n${line(p,v,n)}\n¿Tienen disponibilidad y cuál sería el precio final?`;
+function msgCart(){
+ const nm=$("#cName").value.trim(),nt=$("#cNote").value.trim();
+ const ls=cart.map(c=>{const p=P.find(x=>x.id===c.id);return line(p,p.v[c.v],c.n)});
+ return `Hola ${CONFIG.nombre}${nm?", soy "+nm:""}. Quiero cotizar:\n${ls.join("\n")}\nTotal de referencia: ${q(total())}${pend()?" + productos a cotizar":""}${nt?"\nComentario: "+nt:""}\n¿Me confirman disponibilidad y precio final?`;
+}
+const total=()=>cart.reduce((s,c)=>{const p=P.find(x=>x.id===c.id);return s+(p.v[c.v].p||0)*c.n},0);
+const pend=()=>cart.some(c=>P.find(x=>x.id===c.id).v[c.v].p==null);
+function addCart(id,v,n){const f=cart.find(c=>c.id===id&&c.v===v);f?f.n+=n:cart.push({id,v,n});save();badge();}
+function badge(){$("#cartN").textContent=cart.reduce((s,c)=>s+c.n,0)}
+function drawCart(){
+ if(!cart.length){$("#items").innerHTML=`<p class="note" style="padding:20px 0">Tu lista está vacía. Agrega productos desde el catálogo para cotizarlos todos en un solo mensaje.</p>`;$("#cfoot").hidden=true;return}
+ $("#cfoot").hidden=false;
+ $("#items").innerHTML=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id),v=p.v[c.v];return `<div class="it"><img src="${esc(v.i)}" alt=""><div><b>${esc(p.n)}</b><span>${esc(v.l||"")}${v.l?" · ":""}${q(v.p)}</span><br><button class="rm" data-rm="${i}">Quitar</button></div><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Menos">−</button><input value="${c.n}" data-ci="${i}" inputmode="numeric" aria-label="Cantidad"><button data-cq="${i}" data-d="1" aria-label="Más">+</button></div></div>`}).join("");
+ $("#tot").textContent=q(total())+(pend()?" + a cotizar":"");updSend();
+}
+function updSend(){$("#send").href=waLink(msgCart());$("#sendNote").textContent=`Se abrirá WhatsApp con tu lista preparada para ${CONFIG.whatsappTexto}.`}
+function openCart(){drawCart();$("#cd").hidden=false;$("#cd .x").focus()}
+function closeAll(){$("#pm").hidden=true;$("#cd").hidden=true;if(location.hash.startsWith("#p"))history.replaceState(null,"",location.pathname+location.search)}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-open],[data-quick],[data-cat],[data-v],[data-q],[data-close],[data-rm],[data-cq],#add,#cartBtn,#reset,#copy");
+ if(!t){if(e.target.classList.contains("modal")||e.target.classList.contains("drawer"))closeAll();return}
+ if(t.dataset.open){openP(t.dataset.open)}
+ else if(t.dataset.quick){const p=P.find(x=>x.id==t.dataset.quick);if(p.v.length>1)openP(p.id);else{addCart(p.id,0,1);openCart()}}
+ else if(t.dataset.cat){st.cat=t.dataset.cat;chips();list()}
+ else if(t.dataset.v){vi=+t.dataset.v;drawP()}
+ else if(t.dataset.q){qt=Math.max(1,qt+ +t.dataset.q);drawP()}
+ else if("close" in t.dataset){closeAll()}
+ else if(t.dataset.rm){cart.splice(+t.dataset.rm,1);save();badge();drawCart()}
+ else if(t.dataset.cq){const c=cart[+t.dataset.cq];c.n=Math.max(1,c.n+ +t.dataset.d);save();badge();drawCart()}
+ else if(t.id==="add"){addCart(cur.id,vi,qt);t.textContent="Agregado ✓";setTimeout(()=>{$("#pm").hidden=true;openCart()},450)}
+ else if(t.id==="cartBtn"){openCart()}
+ else if(t.id==="reset"){st.cat="Todos";st.q="";st.stock=false;$("#q").value="";$("#stock").checked=false;chips();list()}
+ else if(t.id==="copy"){navigator.clipboard.writeText(msgCart()).then(()=>t.textContent="Mensaje copiado",()=>t.textContent="No se pudo copiar")}
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="q"){st.q=e.target.value;list()}
+ if(e.target.id==="pq"){qt=Math.max(1,parseInt(e.target.value)||1)}
+ if(e.target.dataset.ci){cart[+e.target.dataset.ci].n=Math.max(1,parseInt(e.target.value)||1);save();badge();$("#tot").textContent=q(total());updSend()}
+ if(e.target.id==="cName"||e.target.id==="cNote")updSend();
+});
+$("#stock").addEventListener("change",e=>{st.stock=e.target.checked;list()});
+$("#sort").addEventListener("change",e=>{st.sort=e.target.value;list()});
+$("#pm").addEventListener("change",e=>{if(e.target.id==="pq")drawP()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+function fromHash(){const m=location.hash.match(/^#p(\d+)$/);if(m)openP(m[1])}
+window.addEventListener("hashchange",fromHash);
+chips();list();badge();fromHash();
+}
+</script>
+</body>
+</html>
