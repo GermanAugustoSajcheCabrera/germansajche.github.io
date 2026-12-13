@@ -46,11 +46,11 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--ink)}
 </svg>
 
 <style>
-.topbar{background:#082E32;color:#CDEFF0;font-size:12.5px}
+.topbar{background:linear-gradient(100deg,var(--mint2) 0%,var(--mint) 55%,#9CE0E3 100%);color:var(--ink);font-size:12.5px;font-weight:500}
 .topbar .wrap{display:flex;justify-content:space-between;gap:16px;min-height:36px;align-items:center;flex-wrap:wrap}
 .topbar .items{display:flex;gap:22px;flex-wrap:wrap}
 .topbar span{display:inline-flex;gap:7px;align-items:center}
-.topbar svg{width:14px;height:14px;color:var(--sun)}
+.topbar svg{width:14px;height:14px;color:var(--tealD)}
 @media(max-width:760px){.topbar .items{display:none}.topbar .wrap{justify-content:center}}
 header{position:sticky;top:0;z-index:40;background:#0B3D42;box-shadow:0 4px 16px #0a3a3f55}
 header>.wrap{display:flex;align-items:center;gap:18px;min-height:76px;flex-wrap:wrap;padding-block:10px}
@@ -68,7 +68,7 @@ nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2p
 </style>
 <div class="topbar"><div class="wrap">
  <div class="items"><span><svg><use href="#i-check"/></svg> Impresoras, filamentos, resinas y repuestos</span><span><svg><use href="#i-check"/></svg> Asesoría para elegir tu equipo</span><span><svg><use href="#i-pin"/></svg> El Salvador</span></div>
- <span><svg><use href="#i-wa"/></svg> WhatsApp <b id="topWa" style="color:#fff;margin-left:4px"></b></span>
+ <span><svg><use href="#i-wa"/></svg> WhatsApp <b id="topWa" style="color:var(--ink);margin-left:4px"></b></span>
 </div></div>
 <header>
  <div class="wrap">
